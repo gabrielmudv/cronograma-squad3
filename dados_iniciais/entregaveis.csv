@@ -1,0 +1,13 @@
+id,nome,dono,oci
+00,Gestão e setup,Paulo H.,IAM · Budgets
+01,Negócio e estudo do público,Hellen,—
+07,Arquitetura de dados,Léo,Object Storage + Data Flow
+02,Books de variáveis,Guilherme,Data Flow (PySpark)
+03,Variáveis do modelo,Max,Data Science
+04,Bases do modelo,Luiza,Object Storage
+05,Modelo de ML,Luiza,Data Science + Model Catalog
+06,Código de escoragem,Gabriel,DS Jobs + Deployment
+08,Régua de cobrança,Hellen,Autonomous AI Database
+09,Agente de IA (desenho),Camila,OCI Generative AI
+10,Documentação e PPT,Camila,—
+11,Código no GitHub,Léo,Vault (segredos)

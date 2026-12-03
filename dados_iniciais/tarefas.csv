@@ -1,0 +1,26 @@
+id,entregavel,fase,nome,responsavel,inicio,fim,peso,fisico,evidencia,atualizado_por,atualizado_em,ordem
+0.1,00,transversal,Repo privado + colaboradores,Léo,2026-11-30,2026-12-04,1,25,,,,1
+0.2,00,transversal,Acessos Drive e Slack para todos,Paulo H.,2026-11-30,2026-12-04,1,0,,,,2
+0.3,00,transversal,"Plano, baseline e rito semanal",Gabriel,2026-12-01,2026-12-05,2,75,,,,3
+1.1,01,negocio,"Problema, indicadores e hipóteses",Hellen,2026-12-07,2026-12-13,2,0,,,,4
+1.2,01,dados,Estudo do público e pagamento (EDA),Paulo H.,2026-12-07,2026-12-20,3,0,,,,5
+1.3,01,negocio,Premissas de custo e efetividade,Max,2026-12-14,2027-01-03,1,0,,,,6
+7.1,07,preparacao,Bronze → Silver: cadastro,Léo,2026-11-25,2026-12-02,1,75,,,,7
+7.2,07,preparacao,"Silver: carteira, digital, pagamento",Lucas,2026-11-30,2026-12-11,3,25,,,,8
+7.3,07,preparacao,Controle e qualidade das cargas,Lucas,2026-12-07,2026-12-13,1,0,,,,9
+7.4,07,implantacao,Arquitetura-alvo em OCI,Gabriel,2026-12-07,2026-12-20,2,0,,,,10
+2.1,02,preparacao,"Target, safra e janela de desempenho",Luiza,2026-11-30,2026-12-13,2,25,,,,11
+2.2,02,preparacao,Books temporais D/S/1M/2M/3M,Guilherme,2026-12-09,2026-12-20,4,0,,,,12
+2.3,02,preparacao,"Dicionário: fonte, regra, descrição",Guilherme,2026-12-14,2027-01-03,1,0,,,,13
+3.1,03,modelagem,"Seleção: IV, KS, PSI, correlação",Max,2026-12-21,2027-01-03,2,0,,,,14
+4.1,04,preparacao,"ABT + bases treino, teste e OOT",Alysson,2026-12-18,2026-12-27,2,0,,,,15
+5.1,05,modelagem,Baseline: RL + scorecard,Alysson,2026-12-28,2027-01-05,2,0,,,,16
+5.2,05,modelagem,CatBoost + tuning,Max,2026-12-28,2027-01-06,2,0,,,,17
+5.3,05,avaliacao,"Validação: KS, Gini, PSI, Lift, SHAP",Luiza,2027-01-04,2027-01-08,2,0,,,,18
+6.1,06,implantacao,Escoragem reprodutível books → score,Gabriel,2026-12-28,2027-01-08,3,0,,,,19
+8.1,08,implantacao,Segmentos: prioridade × perfil × valor,Paulo H.,2027-01-04,2027-01-08,2,0,,,,20
+8.2,08,implantacao,"Régua, impacto e proposta A/B",Hellen,2027-01-04,2027-01-09,2,0,,,,21
+9.1,09,implantacao,"Desenho: casos, limites, LGPD, testes",Camila,2026-12-14,2027-01-09,2,0,,,,22
+10.1,10,transversal,Documento mestre (Doc 2026),Camila,2026-12-01,2027-01-10,3,25,,,,23
+10.2,10,transversal,"PPT, storytelling e ensaio",Hellen,2027-01-04,2027-01-11,3,0,,,,24
+11.1,11,transversal,"README, revisão de PRs, tag final",Léo,2027-01-05,2027-01-11,1,0,,,,25
