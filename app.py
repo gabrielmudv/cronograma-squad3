@@ -36,60 +36,101 @@ FASES = {
     "implantacao": "6 · Implantação",
     "transversal": "Transversal · gestão e comunicação",
 }
-C = dict(ink="#12232B", mute="#5A6B73", line="#DDE5E8", alt="#F4F7F8", deep="#0B3C49", water="#1C7293",
-         plan="#BCD8E2", acc="#C74634", ok="#2E8B57", warn="#C98C00", bad="#C0392B", na="#A7B4BA")
+C = dict(ink="#D9E8EE", mute="#7D97A2", line="#1C313A", alt="#0E1A20", deep="#22D3EE", water="#22D3EE",
+         plan="#1E3944", acc="#22D3EE", ok="#22C55E", warn="#F5B301", bad="#EF4444", na="#5B707A",
+         bg="#081015", panel="#0D181E", panel2="#112129", oracle="#F0544F", mono="'JetBrains Mono', ui-monospace, monospace")
 MAX_ATTEMPTS, LOCK_SECONDS = 5, 300
 SPI_OK, SPI_WARN = 0.95, 0.90   # verde >= 0,95 · amarelo 0,90–0,94 · vermelho < 0,90
-TINT = {"ok": "#CDE8D7", "warn": "#F3E2B3", "bad": "#F2C4BE", "na": "#DDE5E8"}
+TINT = {"ok": "#123D26", "warn": "#4A3C0C", "bad": "#4A1A1C", "na": "#1E3039"}
 
 # ---------------------------------------------------------------- estilo
 st.markdown(f"""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+:root {{ --bg:{C['bg']}; --panel:{C['panel']}; --panel2:{C['panel2']}; --line:{C['line']}; --ink:{C['ink']}; --mute:{C['mute']}; --cyan:{C['water']};
+        --ok:{C['ok']}; --warn:{C['warn']}; --bad:{C['bad']}; --mono:{C['mono']}; }}
+html, body, .stApp, [data-testid="stAppViewContainer"] {{ background: var(--bg) !important; }}
+.stApp, .stMarkdown, p, li, label, input, textarea, button, [data-testid="stWidgetLabel"] {{ font-family: Inter, system-ui, sans-serif !important; }}
+.stApp {{ background-image: linear-gradient(rgba(34,211,238,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,.035) 1px, transparent 1px);
+         background-size: 32px 32px; }}
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {{ visibility: hidden; height: 0; }}
-.block-container {{ padding-top: 2.4rem; padding-bottom: 2rem; max-width: 1500px; }}
-.hero {{ background: {C['deep']}; color: #fff; border-radius: 18px; padding: 26px 30px; display: grid;
-        gap: 18px; margin-bottom: 14px; }}
-.hero h1 {{ font-size: clamp(26px, 3vw, 38px); line-height: 1.08; margin: 0 0 6px; color: #fff; font-weight: 700; }}
-.hero p {{ margin: 0; color: #CADFE6; font-size: 15px; }}
-.kpis {{ display: flex; gap: 14px; flex-wrap: wrap; }}
-.kpi {{ background: rgba(255,255,255,.08); border-radius: 14px; padding: 10px 16px; min-width: 120px; flex: 1 1 120px; }}
-.kpi b {{ display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }}
-.kpi span {{ font-size: 12.5px; color: #CADFE6; }}
-.pill {{ display: inline-block; border-radius: 999px; color: #fff; font-weight: 600; padding: 2px 10px; font-size: 12.5px; white-space: nowrap; }}
-.pill.big {{ font-size: 26px; padding: 4px 16px; }}
-.ok {{ background: {C['ok']}; }} .warn {{ background: {C['warn']}; }} .bad {{ background: {C['bad']}; }} .na {{ background: {C['na']}; }}
-.cards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }}
-.card {{ border: 1px solid {C['line']}; border-radius: 14px; padding: 14px 16px; background: #fff; }}
-.card h4 {{ margin: 0; font-size: 15px; color: {C['deep']}; }}
-.card .meta {{ color: {C['mute']}; font-size: 12.5px; margin: 2px 0 10px; }}
-.card .row {{ display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-top: 6px; }}
-.track {{ height: 8px; border-radius: 4px; background: {C['plan']}; position: relative; overflow: hidden; margin-top: 4px; }}
-.track i {{ position: absolute; inset: 0 auto 0 0; background: {C['deep']}; border-radius: 4px; }}
-.track u {{ position: absolute; top: -2px; bottom: -2px; width: 2px; background: {C['acc']}; }}
-.legend {{ display: flex; gap: 14px; flex-wrap: wrap; color: {C['mute']}; font-size: 12.5px; align-items: center; margin: 2px 0 6px; }}
-.legend i {{ display: inline-block; width: 18px; height: 9px; border-radius: 4px; vertical-align: middle; margin-right: 4px; }}
-.hist {{ border-bottom: 1px solid {C['line']}; padding: 8px 0; font-size: 14px; }}
-.hist time {{ color: {C['mute']}; font-size: 12.5px; margin-right: 8px; }}
-.botbox {{ border: 1px solid {C['line']}; border-radius: 16px; padding: 12px 14px 4px; background: {C['alt']}; }}
-.botbox h3 {{ margin: 0; color: {C['deep']}; font-size: 19px; }}
-.botbox p {{ color: {C['mute']}; font-size: 13px; margin: 2px 0 8px; }}
-.login {{ margin: 10vh 0 10px; }}
-.login h2 {{ margin: 0 0 4px; color: {C['deep']}; }}
-.login p {{ color: {C['mute']}; margin: 0 0 14px; font-size: 14px; }}
-.demo {{ background: #FBF1E6; border: 1px solid #F0D9BF; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }}
-.st-key-ganttbox {{ overflow-x: auto; }}
-.st-key-ganttbox [data-testid="stPlotlyChart"] {{ min-width: 720px; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ padding-top: 2.2rem; padding-bottom: 2rem; max-width: 1760px; }}
+.mono {{ font-family: var(--mono); font-variant-numeric: tabular-nums; }}
+/* hero */
+.hero {{ position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px;
+        background: radial-gradient(1200px 300px at 0% 0%, rgba(34,211,238,.12), transparent 60%), linear-gradient(180deg, var(--panel2), var(--panel));
+        display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center; margin-bottom: 12px; }}
+.hero .tag {{ font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--cyan); display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }}
+.live {{ white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(34,197,94,.45); color: #4ADE80; }}
+.live i {{ width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: pulse 1.8s infinite; }}
+@keyframes pulse {{ 0% {{ box-shadow: 0 0 0 0 rgba(34,197,94,.6); }} 70% {{ box-shadow: 0 0 0 8px rgba(34,197,94,0); }} 100% {{ box-shadow: 0 0 0 0 rgba(34,197,94,0); }} }}
+.hero h1 {{ font-size: clamp(24px, 2.6vw, 36px); line-height: 1.08; margin: 0 0 6px; color: #F2FAFC; font-weight: 800; letter-spacing: -.01em; }}
+.hero p {{ margin: 0; color: var(--mute); font-size: 14px; }}
+.kpis {{ display: grid; grid-template-columns: repeat(6, minmax(104px, 1fr)); gap: 10px; }}
+.kpi {{ background: rgba(8,16,21,.6); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }}
+.kpi b {{ display: block; font-family: var(--mono); font-size: 24px; line-height: 1.15; color: #F2FAFC; font-variant-numeric: tabular-nums; }}
+.kpi span {{ font-size: 11.5px; color: var(--mute); text-transform: lowercase; }}
+.kpi.main {{ border-color: rgba(34,211,238,.45); box-shadow: inset 0 0 0 1px rgba(34,211,238,.08), 0 0 24px rgba(34,211,238,.08); }}
+/* pills */
+.pill {{ display: inline-block; border-radius: 999px; font-weight: 600; padding: 2px 10px; font-size: 12px; white-space: nowrap; font-family: var(--mono); border: 1px solid; }}
+.pill.big {{ font-size: 24px; padding: 2px 14px; margin-top: 2px; }}
+.ok {{ background: rgba(34,197,94,.14); color: #4ADE80; border-color: rgba(74,222,128,.4); }}
+.warn {{ background: rgba(245,179,1,.14); color: #FCD34D; border-color: rgba(252,211,77,.4); }}
+.bad {{ background: rgba(239,68,68,.15); color: #F87171; border-color: rgba(248,113,113,.45); }}
+.na {{ background: rgba(125,151,162,.12); color: #9FB4BD; border-color: rgba(159,180,189,.3); }}
+/* panels */
+.cards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }}
+.card {{ border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--panel); transition: border-color .2s; }}
+.card:hover {{ border-color: rgba(34,211,238,.4); }}
+.card h4 {{ margin: 0; font-size: 14.5px; color: #F2FAFC; }}
+.card .meta {{ color: var(--mute); font-size: 12px; margin: 3px 0 10px; }}
+.card .row {{ display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-top: 6px; gap: 8px; }}
+.card .row b {{ font-family: var(--mono); color: #F2FAFC; }}
+.track {{ height: 6px; border-radius: 3px; background: {C['plan']}; position: relative; overflow: hidden; margin-top: 6px; }}
+.track i {{ position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #0EA5B7, #22D3EE); border-radius: 3px; }}
+.track u {{ position: absolute; top: -3px; bottom: -3px; width: 2px; background: #F2FAFC; }}
+.legend {{ display: flex; gap: 8px 14px; flex-wrap: wrap; color: var(--mute); font-size: 12px; align-items: center; margin: 4px 0 2px; }}
+.legend i {{ display: inline-block; width: 16px; height: 8px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }}
+.legend .sep {{ width: 1px; height: 14px; background: var(--line); }}
+.hist {{ border-bottom: 1px solid var(--line); padding: 9px 0; font-size: 13.5px; }}
+.hist time {{ color: var(--cyan); font-family: var(--mono); font-size: 12px; margin-right: 10px; }}
+.hist a {{ color: var(--cyan); }}
+/* bot */
+.botbox {{ border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 8px; background: linear-gradient(180deg, var(--panel2), var(--panel)); }}
+.botbox h3 {{ margin: 0; color: #F2FAFC; font-size: 18px; display: flex; gap: 8px; align-items: center; }}
+.botbox h3 small {{ font-family: var(--mono); font-size: 11px; color: var(--cyan); border: 1px solid rgba(34,211,238,.4); border-radius: 999px; padding: 1px 8px; font-weight: 500; }}
+.botbox p {{ color: var(--mute); font-size: 12.5px; margin: 4px 0 6px; }}
+[data-testid="stChatMessage"] {{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }}
+[data-testid="stChatMessageContent"] pre, [data-testid="stChatMessageContent"] code, [data-testid="stText"] {{ font-family: var(--mono) !important; font-size: 12.5px !important; }}
+[data-testid="stChatInput"] textarea {{ font-family: var(--mono) !important; }}
+/* tabs, expander, inputs */
+.stTabs [data-baseweb="tab-list"] {{ gap: 4px; border-bottom: 1px solid var(--line); }}
+.stTabs [data-baseweb="tab"] {{ font-family: var(--mono); font-size: 13px; letter-spacing: .02em; padding: 8px 12px; border-radius: 8px 8px 0 0; }}
+.stTabs [aria-selected="true"] {{ background: rgba(34,211,238,.08); color: var(--cyan) !important; }}
+[data-testid="stExpander"] details {{ background: var(--panel); border: 1px solid var(--line) !important; border-radius: 12px; }}
+.st-key-ganttbox {{ overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 6px 8px 0; }}
+.st-key-ganttbox [data-testid="stPlotlyChart"] {{ min-width: 900px; }}
+[data-testid="stFormSubmitButton"] button, .stButton button[kind="primary"] {{ color: #03161C !important; font-weight: 700 !important; }}
+/* login / aviso */
+.login {{ margin: 12vh 0 10px; }}
+.login h2 {{ margin: 0 0 6px; color: #F2FAFC; font-weight: 800; }}
+.login .tag {{ font-family: var(--mono); color: var(--cyan); font-size: 12px; letter-spacing: .08em; }}
+.login p {{ color: var(--mute); margin: 0 0 14px; font-size: 14px; }}
+.demo {{ background: rgba(245,179,1,.08); border: 1px solid rgba(245,179,1,.35); color: #FCD34D; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }}
+@media (max-width: 1200px) {{ .hero {{ grid-template-columns: 1fr; }} .kpis {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
 @media (max-width: 900px) {{
-  .block-container {{ padding-left: .8rem; padding-right: .8rem; padding-top: 3rem; }}
+  .block-container {{ padding-left: .7rem; padding-right: .7rem; padding-top: 3rem; }}
   [data-testid="stColumn"]:has(.st-key-botcol) {{ order: -1; }}
-  .hero {{ padding: 18px; border-radius: 14px; }}
-  .kpi {{ min-width: 96px; padding: 8px 12px; }} .kpi b {{ font-size: 21px; }} .pill.big {{ font-size: 21px; }}
+  .hero {{ padding: 16px; border-radius: 14px; }}
+  .kpis {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} .kpi b {{ font-size: 20px; }} .pill.big {{ font-size: 20px; }}
   .cards {{ grid-template-columns: 1fr; }}
   .hist time {{ display: block; }}
   .st-key-chatbox, .st-key-chatbox > div {{ height: auto !important; max-height: 320px; }}
-  .st-key-ganttbox [data-testid="stPlotlyChart"] {{ min-width: 620px; }}
-  .st-key-ganttbox::after {{ content: "← arraste para ver o cronograma →"; display: block; text-align: center; font-size: 12px; color: {C['mute']}; }}
+  .st-key-ganttbox [data-testid="stPlotlyChart"] {{ min-width: 640px; }}
+  .st-key-ganttbox::after {{ content: "← arraste para ver o cronograma →"; display: block; text-align: center; font-size: 12px; color: var(--mute); padding-bottom: 6px; }}
 }}
+@media (prefers-reduced-motion: reduce) {{ .live i {{ animation: none; }} }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -124,7 +165,7 @@ def login_gate() -> None:
     locked = st.session_state.get("locked_until", 0)
     _, mid, _ = st.columns([1, 1.2, 1])
     with mid:
-        st.markdown('<div class="login"><h2>💧 Cronograma da Squad 3</h2><p>Super Hackathon 2026 · 4C Digital + Oracle · acesso restrito à squad.</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="login"><div class="tag">SQUAD 3 · SUPER HACKATHON 2026</div><h2>Cronograma &amp; SPI</h2><p>4C Digital + Oracle · acesso restrito à squad.</p></div>', unsafe_allow_html=True)
         if now < locked:
             st.error(f"Muitas tentativas. Tente de novo em {int(locked - now)} s.")
             st.stop()
@@ -541,10 +582,10 @@ def gantt(t: pd.DataFrame, e: pd.DataFrame, cfg: dict, marcos, group: str, compa
         rs = [r for r in rows if r["grp"] == grp]
         if not rs:
             continue
-        w = 0.28 if grp else 0.6
+        w = 0.34 if grp else 0.66
         fig.add_bar(y=[r["y"] for r in rs], base=[datetime.combine(r["ini"], datetime.min.time()) for r in rs],
                     x=[((r["fim"] - r["ini"]).days + 1) * day_ms for r in rs], orientation="h", width=w,
-                    marker=dict(color=C["mute"] if grp else [TINT[r["st"]] for r in rs], opacity=0.55 if grp else 1), hovertext=[r["hover"] for r in rs],
+                    marker=dict(color=C["plan"] if grp else [TINT[r["st"]] for r in rs], line=dict(width=0)), hovertext=[r["hover"] for r in rs],
                     hoverinfo="text", showlegend=False)
         fig.add_bar(y=[r["y"] for r in rs], base=[datetime.combine(r["ini"], datetime.min.time()) for r in rs],
                     x=[((r["fim"] - r["ini"]).days + 1) * day_ms * r["fis"] / 100 for r in rs], orientation="h", width=w,
@@ -553,29 +594,30 @@ def gantt(t: pd.DataFrame, e: pd.DataFrame, cfg: dict, marcos, group: str, compa
     colors = {"ok": C["ok"], "warn": C["warn"], "bad": C["bad"], "na": C["na"]}
     fig.add_scatter(y=[r["y"] for r in rows], x=[datetime.combine(r["fim"] + timedelta(days=1.4), datetime.min.time()) for r in rows],
                     mode="text", text=[("SPI " + farol(r["a"])[1]) if farol(r["a"])[1] != "—" else "" for r in rows],
-                    textposition="middle right", textfont=dict(size=11, color=[colors[farol(r["a"])[0]] for r in rows]),
+                    textposition="middle right", textfont=dict(size=11.5, family="JetBrains Mono, monospace", color=[{"ok": "#4ADE80", "warn": "#FCD34D", "bad": "#F87171", "na": C["na"]}[farol(r["a"])[0]] for r in rows]),
                     hoverinfo="skip", showlegend=False)
     ini, fim = parse_day(cfg.get("inicio")), parse_day(cfg.get("fim"))
     rec_i, rec_f, entrega = parse_day(cfg.get("recesso_inicio")), parse_day(cfg.get("recesso_fim")), parse_day(cfg.get("entrega"))
     if rec_i and rec_f:
         fig.add_shape(type="rect", x0=rec_i.isoformat(), x1=(rec_f + timedelta(days=1)).isoformat(), y0=0, y1=1, yref="paper",
-                      fillcolor="#EEF1F3", line_width=0, layer="below")
+                      fillcolor="rgba(125,151,162,.07)", line_width=0, layer="below")
         fig.add_annotation(x=(rec_i + (rec_f - rec_i) / 2).isoformat(), y=0, yref="paper", yanchor="top", text="recesso",
                            showarrow=False, font=dict(size=11, color=C["mute"]))
     fig.add_vline(x=datetime.combine(TODAY, datetime.min.time()) + timedelta(hours=12), line=dict(color=C["acc"], width=2, dash="dash"))
     fig.add_annotation(x=datetime.combine(TODAY, datetime.min.time()) + timedelta(hours=12), y=0, yref="paper", yanchor="top",
-                       text="<b>hoje</b>", showarrow=False, font=dict(color=C["acc"], size=11))
+                       text="<b>HOJE</b>", showarrow=False, font=dict(color=C["acc"], size=11, family="JetBrains Mono, monospace"))
     if entrega:
         fig.add_vline(x=entrega + timedelta(days=1), line=dict(color=C["bad"], width=2))
-        fig.add_annotation(x=entrega + timedelta(days=1), y=0, yref="paper", yanchor="top", text="<b>entrega</b>", showarrow=False, font=dict(color=C["bad"], size=11))
+        fig.add_annotation(x=entrega + timedelta(days=1), y=0, yref="paper", yanchor="top", text="<b>ENTREGA</b>", showarrow=False, font=dict(color=C["bad"], size=11, family="JetBrains Mono, monospace"))
     for d, lab in marcos:
-        fig.add_annotation(x=d, y=1.0, yref="paper", yanchor="bottom", yshift=22, text=f"◆ {esc(str(lab).split(' ')[0])}", hovertext=esc(lab), showarrow=False, font=dict(color=C["deep"], size=11))
-    fig.update_layout(barmode="overlay", height=max(380, (24 if compact else 26) * len(rows) + 90), margin=dict(l=4 if compact else 10, r=20, t=60, b=34),
-                      plot_bgcolor="#fff", paper_bgcolor="#fff", font=dict(family="Inter, sans-serif", size=11 if compact else 12, color=C["ink"]),
-                      hoverlabel=dict(bgcolor="#fff", font_size=12), bargap=0.25)
-    fig.update_yaxes(autorange="reversed", showgrid=False, ticks="", automargin=True, categoryorder="array", categoryarray=[r["y"] for r in rows])
-    fig.update_xaxes(type="date", range=[ini, fim + timedelta(days=6)] if ini and fim else None, dtick=7 * day_ms,
-                     tick0=ini, tickformat="%d/%m", gridcolor=C["line"], side="top")
+        fig.add_annotation(x=d, y=1.0, yref="paper", yanchor="bottom", yshift=22, text=(f"◆{esc(str(lab).split(' ')[0])}" if compact else f"◆ {esc(str(lab).split(' ')[0])}"), hovertext=esc(lab), showarrow=False, font=dict(color=C["warn"], size=11, family="JetBrains Mono, monospace"))
+    fig.update_layout(barmode="overlay", height=max(460, (26 if compact else 32) * len(rows) + 110), margin=dict(l=4 if compact else 12, r=28, t=64, b=40),
+                      plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", size=11 if compact else 13, color=C["ink"]),
+                      hoverlabel=dict(bgcolor=C["panel2"], bordercolor=C["water"], font=dict(size=12, color=C["ink"], family="Inter, sans-serif")), bargap=0.22)
+    fig.update_yaxes(autorange="reversed", showgrid=True, gridcolor="rgba(28,49,58,.45)", ticks="", automargin=True, categoryorder="array", categoryarray=[r["y"] for r in rows])
+    fig.update_xaxes(type="date", range=[ini, fim + timedelta(days=6)] if ini and fim else None, dtick=(14 if compact else 7) * day_ms, tickangle=0,
+                     tick0=ini, tickformat="%d/%m", gridcolor=C["line"], side="top", tickfont=dict(family="JetBrains Mono, monospace", size=11, color=C["mute"]),
+                     showline=False, zeroline=False)
     return fig
 
 
@@ -628,28 +670,43 @@ with st.sidebar:
 if DEMO:
     st.markdown('<div class="demo"><b>Modo demonstração:</b> sem credenciais do Google nos Secrets, os dados são de exemplo e nada é salvo.</div>', unsafe_allow_html=True)
 
-left, right = st.columns([2.35, 1], gap="large")
+
+
+@st.fragment(run_every="30s")
+def hero():
+    tt, _, cc, _, _, _ = prepare(load())
+    P = agg(tt)
+    c, txt = farol(P)
+    sts = [task_status(r)[0] for r in tt.itertuples()]
+    atrasadas, feitas = sts.count("bad"), sts.count("ok")
+    entrega = parse_day(cc.get("entrega"))
+    dias = (entrega - TODAY).days if entrega else None
+    agora = datetime.now(TZ).strftime("%H:%M:%S")
+    st.markdown(f"""
+<div class="hero"><div><div class="tag"><span class="live"><i></i>AO VIVO</span><span>SQUAD 3 · SUPER HACKATHON 2026 · 4C DIGITAL + ORACLE</span></div>
+<h1>Cronograma &amp; SPI da Squad 3</h1>
+<p>Corte de hoje <span class="mono">{TODAY.strftime('%d/%m/%Y')}</span> · sincronizado às <span class="mono">{agora}</span> · atualiza a cada 30 s</p></div>
+<div class="kpis"><div class="kpi main"><span>spi do projeto</span><br><span class="pill big {c}">{esc(txt)}</span></div>
+<div class="kpi"><b>{round(P['fis'])}%</b><span>avanço físico</span></div>
+<div class="kpi"><b>{round(P['pv'])}%</b><span>planejado hoje</span></div>
+<div class="kpi"><b style="color:{'#F87171' if atrasadas else '#F2FAFC'}">{atrasadas}</b><span>tarefas atrasadas</span></div>
+<div class="kpi"><b>{feitas}<span style="font-size:15px;color:{C['mute']}">/{len(tt)}</span></b><span>concluídas</span></div>
+<div class="kpi"><b>{dias if dias is not None else '—'}</b><span>dias até a entrega</span></div></div></div>""", unsafe_allow_html=True)
+
+
+hero()
+foco = st.toggle("Modo foco: Gantt em tela inteira (o bot vai para baixo)", key="foco")
+if foco:
+    left, right = st.container(), st.container()
+else:
+    left, right = st.columns([3.3, 1], gap="medium")
 
 
 @st.fragment(run_every="30s")
 def painel():
     d = load()
     tt, ee, cc, mm, mm_membros, hh = prepare(d)
-    P = agg(tt)
-    c, txt = farol(P)
-    sts = [task_status(r)[0] for r in tt.itertuples()]
-    em_acao, feitas = sts.count("bad"), sts.count("ok")
-    entrega = parse_day(cc.get("entrega"))
-    dias = (entrega - TODAY).days if entrega else None
-    st.markdown(f"""
-<div class="hero"><div><h1>Cronograma da Squad 3 com SPI ao vivo</h1>
-<p>Super Hackathon 2026 · 4C Digital + Oracle · corte de hoje, {TODAY.strftime('%d/%m/%Y')} · atualiza a cada 30 s</p></div>
-<div class="kpis"><div class="kpi"><span>SPI do projeto</span><br><span class="pill big {c}">{esc(txt)}</span></div>
-<div class="kpi"><b>{round(P['fis'])}%</b><span>avanço físico</span></div>
-<div class="kpi"><b>{round(P['pv'])}%</b><span>planejado hoje</span></div>
-<div class="kpi"><b>{em_acao}</b><span>tarefas atrasadas</span></div>
-<div class="kpi"><b>{feitas}/{len(tt)}</b><span>concluídas</span></div>
-<div class="kpi"><b>{dias if dias is not None else '—'}</b><span>dias até a entrega</span></div></div></div>""", unsafe_allow_html=True)
+
     with st.expander("O que é SPI e como ler as cores?"):
         st.markdown(
             "**SPI (Schedule Performance Index)** mede se o trabalho anda no ritmo do cronograma: "
@@ -670,13 +727,13 @@ def painel():
     tab1, tab2, tab3, tab4 = st.tabs(["Gantt", "Painel de SPI", "Tarefas", "Histórico"])
     with tab1:
         st.markdown(f'<div class="legend"><span><i style="background:{C["plan"]}"></i>planejado</span><span><i style="background:{C["deep"]}"></i>% físico</span>'
-                    f'<span><i style="background:{C["acc"]};width:3px;height:13px"></i>hoje</span><span>SPI:</span><span class="pill ok">≥ 0,95</span><span class="pill warn">0,90–0,94</span><span class="pill bad">&lt; 0,90</span>'
-                    f'<span>Barras:</span><span><i style="background:{C["ok"]}"></i>concluída</span><span><i style="background:{C["warn"]}"></i>em andamento</span><span><i style="background:{C["bad"]}"></i>atrasada</span><span><i style="background:{C["na"]}"></i>a iniciar</span></div>', unsafe_allow_html=True)
+                    f'<span><i style="background:{C["acc"]};width:3px;height:13px"></i>hoje</span><span class="sep"></span><span>SPI</span><span class="pill ok">≥ 0,95</span><span class="pill warn">0,90–0,94</span><span class="pill bad">&lt; 0,90</span>'
+                    f'<span class="sep"></span><span>Status</span><span><i style="background:{C["ok"]}"></i>concluída</span><span><i style="background:{C["warn"]}"></i>em andamento</span><span><i style="background:{C["bad"]}"></i>atrasada</span><span><i style="background:{C["na"]}"></i>a iniciar</span></div>', unsafe_allow_html=True)
         with st.container(key="ganttbox"):
             st.plotly_chart(gantt(vis, ee, cc, mm, gk, compact=is_mobile()), width="stretch", config={"displayModeBar": False})
     with tab2:
         st.markdown(cards(vis, ee, gk), unsafe_allow_html=True)
-        st.caption("Barra escura = % físico ponderado pelo peso das tarefas · traço vermelho = onde o planejado deveria estar hoje.")
+        st.caption("Barra ciano = % físico ponderado pelo peso das tarefas · traço branco = onde o planejado deveria estar hoje.")
     with tab3:
         apelidos = list(mm_membros["apelido"]) if not mm_membros.empty else sorted(tt["responsavel"].unique())
         rows = []
@@ -726,7 +783,7 @@ with left:
 
 with right, st.container(key="botcol"):
     use_ai = bool(secret("ANTHROPIC_API_KEY"))
-    st.markdown(f'<div class="botbox"><h3>Bot de avanço</h3><p>O % só sobe com evidência: link (PR, notebook, doc) ou anexo 📎 (PDF, Word, PPT, notebook, código, imagem…). '
+    st.markdown(f'<div class="botbox"><h3>Bot de avanço <small>{"IA" if use_ai else "CMD"}</small></h3><p>O % só sobe com evidência: link (PR, notebook, doc) ou anexo 📎 (PDF, Word, PPT, notebook, código, imagem…). '
                 f'O SPI é recalculado na hora. {"Assistente com IA ativo." if use_ai else "Modo por comandos."}</p></div>', unsafe_allow_html=True)
     nomes = list(membros["nome"]) if not membros.empty else sorted(t["responsavel"].unique())
     quem = st.selectbox("Quem é você?", ["Escolha seu nome"] + nomes, key="quem")
