@@ -21,7 +21,9 @@ Atalhos: `meu SPI`, `status 02`, `status Luiza`, `o que está atrasado?`, `7.2 5
 | 100 | Concluída | merge na main + decisão registrada |
 
 O % só sobe com link https de evidência. SPI = Σ(peso × % físico) ÷ Σ(peso × % planejado); % planejado = dias decorridos ÷ duração.
-Farol: ≥ 0,95 no prazo · 0,85–0,94 atenção · < 0,85 ação.
+Farol do SPI: 🟢 ≥ 0,95 (1,00 ou mais = adiantado) · 🟡 0,90–0,94 atenção · 🔴 < 0,90 atrasado.
+Status da tarefa: 🟢 concluída (100%) · 🟡 em andamento · 🔴 atrasada (passou do fim sem 100% ou SPI < 0,90) · ⚪ a iniciar.
+O responsável de cada tarefa pode ser trocado direto na aba **Tarefas** (fica registrado no histórico).
 
 ## Segurança
 - Acesso só com senha da squad (comparação em tempo constante; 5 tentativas erradas bloqueiam por 5 min).
