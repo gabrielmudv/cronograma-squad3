@@ -488,6 +488,12 @@ def painel():
             "**Farol do SPI:** 🟢 ≥ 0,95 no prazo (1,00 ou mais = adiantado) · 🟡 0,90 a 0,94 atenção · 🔴 abaixo de 0,90 atrasado.\n\n"
             "**Status da tarefa:** 🟢 concluída (100%) · 🟡 em andamento · 🔴 atrasada (passou do fim sem 100% ou SPI abaixo de 0,90) · ⚪ a iniciar.\n\n"
             "SPI “—” = nada estava planejado até hoje, então ainda não dá para medir.")
+    try:
+        hub = str(cc.get("hub_url") or st.secrets.get("HUB_URL", "")).strip()
+    except Exception:
+        hub = str(cc.get("hub_url") or "").strip()
+    if hub.startswith("https://script.google.com/") or hub.startswith("https://drive.google.com/"):
+        st.link_button("📚 Central de documentos da squad", hub, type="primary", help="Abre a central com todos os documentos do projeto (pede a senha da squad).")
     g1, g2 = st.columns([1.2, 1])
     with g1:
         group = st.segmented_control("🗂️ Agrupar por", ["Entregável", "Fase CRISP-DM"], default="Entregável", key="grp") or "Entregável"
