@@ -113,6 +113,11 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .st-key-ganttbox {{ overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 6px 8px 0; }}
 .st-key-ganttbox [data-testid="stPlotlyChart"] {{ min-width: 900px; }}
 [data-testid="stFormSubmitButton"] button, .stButton button[kind="primary"] {{ color: #03161C !important; font-weight: 700 !important; }}
+[data-testid="stSelectbox"] label p, [data-testid="stSegmentedControl"] label p, [data-testid="stWidgetLabel"] p {{ font-family: var(--mono) !important; font-size: 12px !important; letter-spacing: .04em; color: var(--cyan) !important; }}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {{ background: var(--panel2) !important; border: 1px solid rgba(34,211,238,.55) !important; border-radius: 10px !important; min-height: 44px; cursor: pointer; box-shadow: 0 0 0 3px rgba(34,211,238,.06); }}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover {{ border-color: var(--cyan) !important; box-shadow: 0 0 0 3px rgba(34,211,238,.15); }}
+[data-testid="stSelectbox"] [data-baseweb="select"] svg {{ color: var(--cyan) !important; fill: var(--cyan) !important; width: 22px; height: 22px; }}
+[data-baseweb="popover"] li {{ font-size: 14px; }}
 /* login / aviso */
 .login {{ margin: 12vh 0 10px; }}
 .login h2 {{ margin: 0 0 6px; color: #F2FAFC; font-weight: 800; }}
@@ -477,9 +482,11 @@ def painel():
             "SPI “—” = nada estava planejado até hoje, então ainda não dá para medir.")
     g1, g2 = st.columns([1.2, 1])
     with g1:
-        group = st.segmented_control("Agrupar por", ["Entregável", "Fase CRISP-DM"], default="Entregável", key="grp", label_visibility="collapsed") or "Entregável"
+        group = st.segmented_control("🗂️ Agrupar por", ["Entregável", "Fase CRISP-DM"], default="Entregável", key="grp") or "Entregável"
     with g2:
-        resp = st.selectbox("Responsável", ["Todos"] + sorted(tt["responsavel"].unique()), key="fresp", label_visibility="collapsed")
+        resp = st.selectbox("👤 Responsável · clique para escolher na lista", ["Todos"] + sorted(tt["responsavel"].unique()), key="fresp",
+                            format_func=lambda x: "Todos os responsáveis" if x == "Todos" else x,
+                            help="Filtra Gantt, painel, tarefas e critérios pela pessoa escolhida.")
     gk = "ent" if group == "Entregável" else "fase"
     vis = tt if resp == "Todos" else tt[tt["responsavel"] == resp]
     tab1, tab2, tab3, tab5, tab4 = st.tabs(["Gantt", "Painel de SPI", "Tarefas", "Critérios de aceite", "Histórico"])
@@ -493,14 +500,16 @@ def painel():
         st.markdown(cards(vis, ee, gk), unsafe_allow_html=True)
         st.caption("Barra ciano = % físico ponderado pelo peso das tarefas · traço branco = onde o planejado deveria estar hoje.")
     with tab3:
-        f1, f2 = st.columns([1.4, 1])
+        f1, f2 = st.columns([1, 1.4])
         with f1:
-            resps = st.multiselect("Responsável", sorted(tt["responsavel"].unique()), key="t_resp", placeholder="Todos os responsáveis")
+            stat = st.selectbox("🏷️ Status · clique para escolher na lista", ["Todos", "Atrasada", "Em andamento", "Concluída", "A iniciar"], key="t_stat",
+                                format_func=lambda x: {"Todos": "Todos os status", "Atrasada": "🔴 Atrasada", "Em andamento": "🟡 Em andamento",
+                                                       "Concluída": "🟢 Concluída", "A iniciar": "⚪ A iniciar"}[x])
         with f2:
-            stats = st.multiselect("Status", ["Atrasada", "Em andamento", "Concluída", "A iniciar"], key="t_stat", placeholder="Todos os status")
+            st.caption(f"Mostrando: **{'todos os responsáveis' if resp == 'Todos' else resp}** · use o filtro 👤 Responsável acima para trocar.")
         rows = []
-        for r in tt.itertuples():
-            a = agg(tt[tt["id"] == r.id])
+        for r in vis.itertuples():
+            a = agg(vis[vis["id"] == r.id])
             sc, sl = task_status(r)
             fc, ft = farol(a)
             rows.append({"ID": r.id, "Tarefa": r.nome, "Responsável": r.responsavel, "Status": f"{DOT[sc]} {sl}", "_st": sl,
@@ -510,10 +519,8 @@ def painel():
                          "Fase": FASES.get(r.fase, r.fase).split(" · ")[-1], "Peso": int(r.peso),
                          "Evidência": r.evidencia if str(r.evidencia).startswith("https://") else None})
         tab = pd.DataFrame(rows)
-        if resps:
-            tab = tab[tab["Responsável"].isin(resps)]
-        if stats:
-            tab = tab[tab["_st"].isin(stats)]
+        if stat != "Todos":
+            tab = tab[tab["_st"] == stat]
         st.dataframe(tab.drop(columns="_st"), hide_index=True, width="stretch", height=min(680, 38 + 35 * max(len(tab), 1)),
                      column_config={"% físico": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%"),
                                     "% plan.": st.column_config.NumberColumn(format="%.1f%%"),
