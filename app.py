@@ -327,6 +327,14 @@ def task_status(r) -> tuple[str, str]:
 DOT = {"ok": "🟢", "warn": "🟡", "bad": "🔴", "na": "⚪"}
 
 
+NOMES = {"Paulo H.": "Paulo Henrique", "Camila": "Camila Gena", "Léo": "Leonardo Barros", "Lucas": "Lucas Alvim", "Luiza": "Luiza Laureano",
+         "Max": "Maxwell Wons", "Alysson": "Alysson Brhian", "Hellen": "Hellen Medeiros", "Guilherme": "Guilherme Augusto", "Gabriel": "Gabriel Oliveira"}
+
+
+def full(n):
+    return NOMES.get(n, n)
+
+
 def ddmm(d: date) -> str:
     return d.strftime("%d/%m")
 
@@ -485,7 +493,7 @@ def painel():
         group = st.segmented_control("🗂️ Agrupar por", ["Entregável", "Fase CRISP-DM"], default="Entregável", key="grp") or "Entregável"
     with g2:
         resp = st.selectbox("👤 Responsável · clique para escolher na lista", ["Todos"] + sorted(tt["responsavel"].unique()), key="fresp",
-                            format_func=lambda x: "Todos os responsáveis" if x == "Todos" else x,
+                            format_func=lambda x: "Todos os responsáveis" if x == "Todos" else full(x),
                             help="Filtra Gantt, painel, tarefas e critérios pela pessoa escolhida.")
     gk = "ent" if group == "Entregável" else "fase"
     vis = tt if resp == "Todos" else tt[tt["responsavel"] == resp]
@@ -506,13 +514,13 @@ def painel():
                                 format_func=lambda x: {"Todos": "Todos os status", "Atrasada": "🔴 Atrasada", "Em andamento": "🟡 Em andamento",
                                                        "Concluída": "🟢 Concluída", "A iniciar": "⚪ A iniciar"}[x])
         with f2:
-            st.caption(f"Mostrando: **{'todos os responsáveis' if resp == 'Todos' else resp}** · use o filtro 👤 Responsável acima para trocar.")
+            st.caption(f"Mostrando: **{'todos os responsáveis' if resp == 'Todos' else full(resp)}** · use o filtro 👤 Responsável acima para trocar.")
         rows = []
         for r in vis.itertuples():
             a = agg(vis[vis["id"] == r.id])
             sc, sl = task_status(r)
             fc, ft = farol(a)
-            rows.append({"ID": r.id, "Tarefa": r.nome, "Responsável": r.responsavel, "Status": f"{DOT[sc]} {sl}", "_st": sl,
+            rows.append({"ID": r.id, "Tarefa": r.nome, "Responsável": full(r.responsavel), "Status": f"{DOT[sc]} {sl}", "_st": sl,
                          "SPI": f"{DOT[fc]} {ft}" if ft != "—" else "⚪ —", "% físico": round(float(r.fis), 1), "% plan.": round(a["pv"], 1),
                          "Critérios": f"{r.crit_feitos}/{r.crit_total}" if r.crit_total else "—",
                          "Início": r.ini_d.strftime("%d/%m"), "Fim": r.fim_d.strftime("%d/%m"), "Entregável": r.ent,
@@ -521,7 +529,7 @@ def painel():
         tab = pd.DataFrame(rows)
         if stat != "Todos":
             tab = tab[tab["_st"] == stat]
-        pessoas = sorted(set(tt["responsavel"]) | (set(mm_membros["nome"].astype(str)) if "nome" in mm_membros.columns else set()))
+        pessoas = sorted(NOMES.values())
         base = tab.drop(columns="_st").reset_index(drop=True)
         st.caption("📋 Na coluna **Responsável**, clique na célula para abrir a lista (▾) e escolher a pessoa.")
         ed = st.data_editor(base, hide_index=True, width="stretch", height=min(680, 38 + 35 * max(len(base), 1)), key="ed_tarefas",
