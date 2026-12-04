@@ -521,11 +521,22 @@ def painel():
         tab = pd.DataFrame(rows)
         if stat != "Todos":
             tab = tab[tab["_st"] == stat]
-        st.dataframe(tab.drop(columns="_st"), hide_index=True, width="stretch", height=min(680, 38 + 35 * max(len(tab), 1)),
-                     column_config={"% físico": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%"),
-                                    "% plan.": st.column_config.NumberColumn(format="%.1f%%"),
-                                    "Evidência": st.column_config.LinkColumn(display_text="abrir"),
-                                    "Tarefa": st.column_config.TextColumn(width="medium")})
+        pessoas = sorted(set(tt["responsavel"]) | (set(mm_membros["nome"].astype(str)) if "nome" in mm_membros.columns else set()))
+        base = tab.drop(columns="_st").reset_index(drop=True)
+        st.caption("📋 Na coluna **Responsável**, clique na célula para abrir a lista (▾) e escolher a pessoa.")
+        ed = st.data_editor(base, hide_index=True, width="stretch", height=min(680, 38 + 35 * max(len(base), 1)), key="ed_tarefas",
+                            disabled=[c for c in base.columns if c != "Responsável"],
+                            column_config={"Responsável": st.column_config.SelectboxColumn("Responsável ▾", options=pessoas, required=True, width="medium",
+                                                                                          help="Clique para escolher na lista. A troca é uma sugestão: só vale depois que o Gabriel aprovar com o Claude."),
+                                           "% físico": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%"),
+                                           "% plan.": st.column_config.NumberColumn(format="%.1f%%"),
+                                           "Evidência": st.column_config.LinkColumn(display_text="abrir"),
+                                           "Tarefa": st.column_config.TextColumn(width="medium")})
+        mud = ed[ed["Responsável"] != base["Responsável"]]
+        if len(mud):
+            linhas = [f"• {r['ID']} {r['Tarefa']}: {base.loc[i, 'Responsável']} → {r['Responsável']}" for i, r in mud.iterrows()]
+            st.warning("**Troca de responsável sugerida (ainda não gravada na base):**\n\n" + "\n".join(linhas) +
+                       "\n\nEnvie esta lista ao Gabriel para o Claude aplicar com aprovação.")
     with tab5:
         cr = criterios(d)
         if cr.empty:
