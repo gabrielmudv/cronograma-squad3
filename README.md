@@ -11,6 +11,15 @@ Os dados ficam na planilha Google **Cronograma Squad 3 · dados do app**; o app 
 
 Atalhos: `meu SPI`, `status 02`, `status Luiza`, `o que está atrasado?`, `7.2 50% https://... por Lucas` (registrar por outra pessoa).
 
+## Anexos no bot
+O bot aceita até 5 anexos por mensagem (15 MB cada) e usa o anexo como evidência no lugar do link.
+- Lê o conteúdo de PDF, Word, PowerPoint, notebooks (.ipynb, sem as saídas), código e texto, e a lista de arquivos de um ZIP.
+- Imagens são analisadas quando o bot com IA está ligado.
+- De planilhas e bases (CSV, Excel, Parquet etc.) lê **só a estrutura** (colunas e nº de linhas), nunca os valores.
+- CPF, CNPJ, e-mail, telefone, chaves e senhas encontrados no texto são removidos antes de qualquer análise.
+- Nada é guardado: na planilha ficam o nome do arquivo, a impressão digital (8 primeiros caracteres do SHA-256) e o resumo.
+- Com `ANTHROPIC_API_KEY` o bot entende o conteúdo e sugere o nível; sem ela, ele registra o anexo como evidência e usa o número da tarefa e o estágio que você escrever (ou o número da tarefa no nome do arquivo).
+
 ## Regra de avanço (% físico)
 | % | Estágio | Evidência |
 |---|---|---|
@@ -20,7 +29,7 @@ Atalhos: `meu SPI`, `status 02`, `status Luiza`, `o que está atrasado?`, `7.2 5
 | 75 | Em revisão | PR aberto ao head |
 | 100 | Concluída | merge na main + decisão registrada |
 
-O % só sobe com link https de evidência. SPI = Σ(peso × % físico) ÷ Σ(peso × % planejado); % planejado = dias decorridos ÷ duração.
+O % só sobe com evidência: link https ou anexo. SPI = Σ(peso × % físico) ÷ Σ(peso × % planejado); % planejado = dias decorridos ÷ duração.
 Farol do SPI: 🟢 ≥ 0,95 (1,00 ou mais = adiantado) · 🟡 0,90–0,94 atenção · 🔴 < 0,90 atrasado.
 Status da tarefa: 🟢 concluída (100%) · 🟡 em andamento · 🔴 atrasada (passou do fim sem 100% ou SPI < 0,90) · ⚪ a iniciar.
 O responsável de cada tarefa pode ser trocado direto na aba **Tarefas** (fica registrado no histórico).
