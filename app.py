@@ -328,7 +328,7 @@ DOT = {"ok": "🟢", "warn": "🟡", "bad": "🔴", "na": "⚪"}
 
 
 NOMES = {"Paulo H.": "Paulo Henrique", "Camila": "Camila Gena", "Léo": "Leonardo Barros", "Lucas": "Lucas Alvim", "Luiza": "Luiza Laureano",
-         "Max": "Maxwell Wons", "Alysson": "Alysson Brhian", "Hellen": "Hellen Medeiros", "Guilherme": "Guilherme Augusto", "Gabriel": "Gabriel Oliveira"}
+         "Max": "Maxwell Wons", "Alysson": "Alysson Brhian", "Hellen": "Hellen Medeiros", "Guilherme": "Guilherme Augusto", "Gabriel": "Gabriel Oliveira", "Negócios": "Time de Negócios (geral)"}
 
 
 def full(n):
